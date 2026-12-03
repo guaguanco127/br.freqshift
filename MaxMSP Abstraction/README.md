@@ -1,12 +1,12 @@
 # Max/MSP Abstractions:  
-## br.freqshift.1.1
+## br.freqshift.2.0
 
 By Brian Riordan  
 guaguanco127 [at] gmail [dot] com  
 brianriordanmusic [at] gmail [dot] com  
 [https://www.brianriordanmusic.com/](https://www.brianriordanmusic.com/)
 
-Repository for br.freqshift.1.1, with all related files, can be found here: [https://github.com/guaguanco127/br.freqshift](https://github.com/guaguanco127/br.freqshift)  
+Repository for br.freqshift.2.0, with all related files, can be found here: [https://github.com/guaguanco127/br.freqshift](https://github.com/guaguanco127/br.freqshift)  
 Additional programs can be found here: [https://github.com/guaguanco127/br.max](https://github.com/guaguanco127/br.max)
 
 These files were created with Max 9.
@@ -27,23 +27,23 @@ A stereo frequency shifter for Max/MSP, built in gen~, with a feedback delay. A 
 
 The feedback delay sends each echo back through the shifter, so every repeat moves one more step: up and up, or down and down, a barber-pole spiral of echoes.
 
-**Up or Down:** Sideband picks which way the shift goes. Shift itself never goes negative (0.000001 to 2000 Hz), so Sideband alone sets the direction. Switching Sideband crossfades over 10 ms.
+**Up or Down:** Shift is bipolar: positive shifts up, negative shifts down, 0 = no shift. There is no switch: turning Shift through 0 glides smoothly from one direction to the other. Range sets how far Shift reaches, so Shift x Range = the shift in Hz.
 
 **Safe feedback:** Feedback goes up to 0.99 and still can't run away: every pass through the loop goes through a soft limiter (tanh), a DC blocker and a gentle 12 kHz lowpass, so the echoes always fade in the end. Even full-scale noise at maximum Feedback and the shortest Delay stays bounded. If anything ever turns into not-a-number, the loop resets to silence instead of screaming.
 
-**Click-free:** Shift glides over 2 ms and the oscillator never jumps, so moving it never clicks. A new Delay time crossfades over 50 ms from the old echo to the new one (no pitch bend, no scrubbing). Mix, Sideband, On/Off and Mix Mode all crossfade.
+**Click-free:** the shift (Shift x Range) glides over 2 ms and the oscillator never jumps, so moving either never clicks. A new Delay time crossfades over 50 ms from the old echo to the new one (no pitch bend, no scrubbing). Mix, On/Off and Mix Mode all crossfade.
 
 **Any sample rate:** the shifter splits the sound into two copies 90 degrees apart (a Hilbert transform) with two chains of six allpass filters. Their coefficients were fitted for this patch so the split holds from 20 Hz to 20 kHz at every sample rate from 44.1 to 192 kHz: the unwanted sideband stays below -52 dB.
 
 **On/Off and Mix Mode:** Off fades over 20 ms, then pauses (no CPU) and clears the echoes, so turning On starts clean. Mix Mode sets what you hear when Off: Thru = the dry signal, Aux = silence, for an aux send.
 
-**Two files:** br.freqshift.1.1 is the plain object: every Float control inlet takes signals as well as numbers, so an LFO can sweep Shift (or anything else). br.freqshift.ui.1.1 adds the panel of dials for a [bpatcher], plus a State outlet.
+**Two files:** br.freqshift.2.0 is the plain object: every Float control inlet takes signals as well as numbers, so an LFO can sweep Shift (or anything else). br.freqshift.ui.2.0 adds the panel of dials for a [bpatcher], plus a State outlet.
 
 ### Controls
 
-**Shift:** 0.000001 to 2000 Hz. How far every partial moves, in Hz. Never negative: Sideband sets the direction. The plain object's Shift inlet also takes -2000 to 2000, for signals that sweep through zero (the example's B). Small values (0.5 - 5 Hz) give phasing and beating; 20 - 50 Hz with Feedback gives the barber-pole; 100 Hz and up gives bells and metal. Default 0.1.
+**Shift:** -1 to 1, the bipolar dial: + shifts up, - shifts down, 0 = no shift. Shift x Range = how far every partial moves, in Hz. With Range at 1 the dial reads directly in Hz (-1 to +1), fine for slow phasing and barber-poles around 0.1. Default 0.1.
 
-**Sideband:** Down (0) or Up (1), which way the shift goes. Default Up.
+**Range:** 1 to 2000 Hz, how far Shift reaches: Shift 1 with Range 400 = 400 Hz up, Shift -0.5 with Range 400 = 200 Hz down. The dial is curved, so most of its travel covers the lower ranges. Small shifts (0.5 - 5 Hz) give phasing and beating; 20 - 50 Hz with Feedback gives the barber-pole; 100 Hz and up gives bells and metal. Default 1.
 
 **Delay:** 1 to 2000 ms between echoes. Each echo goes through the shifter again, so it moves one more step. The dial is curved, so most of its travel covers the shorter times. Very short times (5 - 20 ms) with Feedback give a ringing, metallic resonance. Default 250.
 
@@ -65,22 +65,22 @@ By saving your logic in an abstraction, you can create modules that can be used 
 
 1. Make sure you have Max 9 installed in your computer. And, make sure you are using a Max patch that is inside of a folder.  
 
-2. Copy br.freqshift.1.1.maxpat and br.freqshift.ui.1.1.maxpat into the same folder as the Max patch you are using (the .ui file uses the plain object).
+2. Copy br.freqshift.2.0.maxpat and br.freqshift.ui.2.0.maxpat into the same folder as the Max patch you are using (the .ui file uses the plain object).
 
-3. For the version with dials, create a bpatcher object. Then, go inside of its inspector, select "choose" next to "Patcher File" and select br.freqshift.ui.1.1.maxpat. Size the bpatcher to 206 x 78 to show all of the controls.
+3. For the version with dials, create a bpatcher object. Then, go inside of its inspector, select "choose" next to "Patcher File" and select br.freqshift.ui.2.0.maxpat. Size the bpatcher to 256 x 78 to show all of the controls.
 
-4. For the plain object, create an object with its name (br.freqshift.1.1, do not include brackets) and control it through its inlets (see below).
+4. For the plain object, create an object with its name (br.freqshift.2.0, do not include brackets) and control it through its inlets (see below).
 
 ## <a name="Use"></a>How To Use
 
-Every control has its own inlet, in the same order on both files. On the .ui file, sending a value to an inlet moves its on-screen control too, so the display always matches the sound. On the plain object, the Float inlets (Shift, Delay, Feedback, Mix) also take signals. Values outside a control's range are limited to that range. Hover over an inlet or outlet in Max to see its range and default.
+Every control has its own inlet, in the same order on both files. On the .ui file, sending a value to an inlet moves its on-screen control too, so the display always matches the sound. On the plain object, the Float inlets (Shift, Range, Delay, Feedback, Mix) also take signals. Values outside a control's range are limited to that range. Hover over an inlet or outlet in Max to see its range and default.
 
 | Inlet | Control | Type | Range | Default |
 |---|---|---|---|---|
 | 1 | Left In | Signal |  |  |
 | 2 | Right In | Signal |  |  |
-| 3 | Shift | Float | 0.000001 - 2000 Hz (plain object: -2000 - 2000) | 0.1 |
-| 4 | Sideband | Int | 0 Down / 1 Up | 1 |
+| 3 | Shift | Float | -1 - 1 (+ up, - down; x Range = Hz) | 0.1 |
+| 4 | Range | Float | 1 - 2000 Hz | 1 |
 | 5 | Delay | Float | 1 - 2000 ms | 250 |
 | 6 | Feedback | Float | 0 - 0.99 | 0 |
 | 7 | Mix | Float | 0 - 1 (0 dry, 1 all wet) | 1 |
@@ -94,20 +94,20 @@ Every control has its own inlet, in the same order on both files. On the .ui fil
 | 3 | State (.ui only): the settings as named messages, see [State outlet](#State) | Message |
 
 **Ideas:**
-- Barber-pole echoes: Shift 20 - 40 Hz, Delay 200 - 400 ms, Feedback 0.8 - 0.9. Try Down too.
-- Bells and metal from a voice or trumpet: Shift 100 - 300 Hz, Feedback 0.
-- Ringing resonance: a very short Delay (5 - 15 ms) with Feedback 0.8 and Shift 100 - 200.
-- Slow phasing: Shift 0.5 - 2 Hz, Mix 0.5.
-- Modulation: a slow sine or an LFO into Shift (the example's B does this), through [br.scale](https://github.com/guaguanco127/br.scale).
+- Barber-pole echoes: Range 50, Shift 0.4 - 0.8 (20 - 40 Hz), Delay 200 - 400 ms, Feedback 0.8 - 0.9. Try a negative Shift too.
+- Bells and metal from a voice or trumpet: Range 300, Shift 0.3 - 1 (100 - 300 Hz), Feedback 0.
+- Ringing resonance: a very short Delay (5 - 15 ms) with Feedback 0.8, Range 200 and Shift 0.5 - 1.
+- Slow phasing: Range 1, Shift 0.5 - 1 (Hz), Mix 0.5.
+- Modulation: a slow sine or an LFO (-1 to 1) into Shift, with Range setting the depth in Hz (the example's B does this), through [br.scale](https://github.com/guaguanco127/br.scale).
 
 ## <a name="State"></a>State outlet
 
-The last outlet of the .ui file (State) sends the current settings as named messages the moment they change, for example `shift 25.`, `delay 250.`, `on 1`. Use it to keep a display, Mira or another patch in sync. Pick them out by name with [route shift sideband delay feedback mix mode on], not by position, so your patch keeps working if a later version adds controls. Repeats are filtered out.
+The last outlet of the .ui file (State) sends the current settings as named messages the moment they change, for example `shift 0.5`, `range 50.`, `delay 250.`, `on 1`. Use it to keep a display, Mira or another patch in sync. Pick them out by name with [route shift range delay feedback mix mode on], not by position, so your patch keeps working if a later version adds controls. Repeats are filtered out.
 
 | Message | Type | Range |
 |---|---|---|
-| shift | Float | 0.000001 to 2000 Hz |
-| sideband | Int | 0 Down / 1 Up |
+| shift | Float | -1 to 1 |
+| range | Float | 1 to 2000 Hz |
 | delay | Float | 1 to 2000 ms |
 | feedback | Float | 0 to 0.99 |
 | mix | Float | 0 to 1 |
@@ -118,10 +118,10 @@ Each message carries the same value its inlet takes, so a State message can go s
 
 ## <a name="Example"></a>Example Patch
 
-Open _br.freqshift.example.1.1.maxpat (keep it in the same folder as both abstraction files). Pick a source in the menu: drum loop, Anton (both ship with Max), a drone, or your mic. It starts Off. Both outputs start muted at -70 dB: turn on the audio, then raise one slider slowly.
+Open _br.freqshift.example.2.0.maxpat (keep it in the same folder as both abstraction files). Pick a source in the menu: drum loop, Anton (both ship with Max), a drone, or your mic. It starts Off. Both outputs start muted at -70 dB: turn on the audio, then raise one slider slowly.
 
-- **A, the version with dials:** click the recipes, which set Shift, Sideband, Delay, Feedback and Mix through A's inlets: barber-pole up, barber-pole down, bell, slow phasing, metal ring, and back to the defaults.
-- **B, the plain object:** Shift swept slowly between -400 and +400 Hz by a sine (a signal into a control inlet), with Delay 180 ms and Feedback 0.7.
+- **A, the version with dials:** click the recipes, which set Shift, Range, Delay, Feedback and Mix through A's inlets: barber-pole up, barber-pole down, bell, slow phasing, metal ring, and back to the defaults.
+- **B, the plain object:** Shift swept slowly between -1 and +1 by a sine (a signal into a control inlet) with Range 400, so the shift sweeps -400 to +400 Hz, with Delay 180 ms and Feedback 0.7.
 - **p "State outlet":** move A's controls and watch each value come out by name through [route].
 
 ## <a name="Credits"></a>Credits

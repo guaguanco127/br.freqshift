@@ -15,7 +15,7 @@
             1500.0,
             680.0
         ],
-        "description": "_br.freqshift.example.1.1 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3.",
+        "description": "_br.freqshift.example.2.0 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3.",
         "boxes": [
             {
                 "box": {
@@ -32,7 +32,7 @@
                         716.0,
                         47.0
                     ],
-                    "text": "_br.freqshift.example.1.1 -- Created by Brian Riordan, guaguanco127@gmail.com\nhttps://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3."
+                    "text": "_br.freqshift.example.2.0 -- Created by Brian Riordan, guaguanco127@gmail.com\nhttps://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3."
                 }
             },
             {
@@ -85,7 +85,7 @@
                         566.0,
                         60.0
                     ],
-                    "text": "Two files, same DSP inside:\nbr.freqshift.1.1 = core, no UI (in: L, R, Shift, Sideband, Delay, Feedback, Mix, Mix Mode, On/Off; out: L, R)\nbr.freqshift.ui.1.1 = the same core with a panel and a State outlet"
+                    "text": "Two files, same DSP inside:\nbr.freqshift.2.0 = core, no UI (in: L, R, Shift, Range, Delay, Feedback, Mix, Mix Mode, On/Off; out: L, R)\nbr.freqshift.ui.2.0 = the same core with a panel and a State outlet"
                 }
             },
             {
@@ -121,7 +121,7 @@
                         603.0,
                         47.0
                     ],
-                    "text": "Sideband: Up or Down (the Shift dial is never negative: 0.000001 - 2000 Hz). B shows the plain object also takes negative signals. Mix: 0 = dry, 1 = all wet. Off fades over 20 ms, then pauses and clears the echoes. Mix Mode says what you hear when Off: Thru = the dry signal, Aux = silence."
+                    "text": "Shift is the bipolar dial (-1..+1: + up, - down, 0 = none); Range (1 - 2000 Hz) sets how far it reaches: Shift x Range = Hz. Range 1 = the dial reads in Hz (fine barber-poles around 0.1). Mix: 0 = dry, 1 = all wet."
                 }
             },
             {
@@ -139,7 +139,7 @@
                         496.0,
                         47.0
                     ],
-                    "text": "A: the UI. Click a recipe (Shift, Sideband, Delay, Feedback, Mix). B: the core alone, Shift swept slowly between -400 and +400 Hz by a sine (a signal into a control inlet), with echoes."
+                    "text": "A: the UI. Click a recipe (Shift, Range, Delay, Feedback, Mix). B: the core alone, Shift swept slowly between -1 and +1 by a sine, Range 400 (= -400..+400 Hz) (a signal into a control inlet), with echoes."
                 }
             },
             {
@@ -157,7 +157,7 @@
                         506.0,
                         47.0
                     ],
-                    "text": "State outlet: A's last outlet sends shift, sideband, delay, feedback, mix, mode and on as named messages when a control changes. Open p \"State outlet\" to see them routed by name."
+                    "text": "State outlet: A's last outlet sends shift, range, delay, feedback, mix, mode and on as named messages when a control changes. Open p \"State outlet\" to see them routed by name."
                 }
             },
             {
@@ -1508,7 +1508,7 @@
                         380.0,
                         20.0
                     ],
-                    "text": "recipes for A (click one): Shift Sideband Delay Feedback Mix"
+                    "text": "recipes for A (click one): Shift Range Delay Feedback Mix"
                 }
             },
             {
@@ -1545,7 +1545,7 @@
                         130.0,
                         22.0
                     ],
-                    "text": "25 1 250 0.85 1"
+                    "text": "0.5 50 250 0.85 1"
                 }
             },
             {
@@ -1582,7 +1582,7 @@
                         130.0,
                         22.0
                     ],
-                    "text": "25 0 250 0.85 1"
+                    "text": "-0.5 50 250 0.85 1"
                 }
             },
             {
@@ -1619,7 +1619,7 @@
                         130.0,
                         22.0
                     ],
-                    "text": "137 1 250 0 1"
+                    "text": "0.685 200 250 0 1"
                 }
             },
             {
@@ -1693,7 +1693,7 @@
                         130.0,
                         22.0
                     ],
-                    "text": "180 0 9 0.8 0.8"
+                    "text": "-0.9 200 9 0.8 0.8"
                 }
             },
             {
@@ -1743,7 +1743,7 @@
                     "numoutlets": 5,
                     "outlettype": [
                         "float",
-                        "int",
+                        "float",
                         "float",
                         "float",
                         "float"
@@ -1754,7 +1754,7 @@
                         200.0,
                         22.0
                     ],
-                    "text": "unpack 0. 0 0. 0. 0."
+                    "text": "unpack 0. 0. 0. 0. 0."
                 }
             },
             {
@@ -1783,12 +1783,12 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [
-                        875.0,
+                        925.0,
                         360.0,
                         160.0,
                         20.0
                     ],
-                    "text": "A: br.freqshift.ui.1.1"
+                    "text": "A: br.freqshift.ui.2.0"
                 }
             },
             {
@@ -1802,7 +1802,7 @@
                     "lockeddragscroll": 0,
                     "lockedsize": 0,
                     "maxclass": "bpatcher",
-                    "name": "br.freqshift.ui.1.1.maxpat",
+                    "name": "br.freqshift.ui.2.0.maxpat",
                     "numinlets": 9,
                     "numoutlets": 3,
                     "offset": [
@@ -1817,7 +1817,7 @@
                     "patching_rect": [
                         660.0,
                         360.0,
-                        206.0,
+                        256.0,
                         78.0
                     ],
                     "viewvisibility": 1
@@ -2012,7 +2012,7 @@
                                         520.0,
                                         47.0
                                     ],
-                                    "text": "br.freqshift.ui.1.1 sends its state out of its LAST outlet as named messages, the moment a control changes: shift, sideband, delay, feedback, mix, mode, on. Route them by name, not by position."
+                                    "text": "br.freqshift.ui.2.0 sends its state out of its LAST outlet as named messages, the moment a control changes: shift, range, delay, feedback, mix, mode, on. Route them by name, not by position."
                                 }
                             },
                             {
@@ -2056,7 +2056,7 @@
                                         450.0,
                                         22.0
                                     ],
-                                    "text": "route shift sideband delay feedback mix mode on"
+                                    "text": "route shift range delay feedback mix mode on"
                                 }
                             },
                             {
@@ -2103,7 +2103,7 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "st-n1",
-                                    "maxclass": "number",
+                                    "maxclass": "flonum",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [
@@ -2133,7 +2133,7 @@
                                         64.0,
                                         20.0
                                     ],
-                                    "text": "sideband"
+                                    "text": "range"
                                 }
                             },
                             {
@@ -2430,7 +2430,7 @@
                         ]
                     },
                     "patching_rect": [
-                        875.0,
+                        925.0,
                         400.0,
                         110.0,
                         22.0
@@ -2479,37 +2479,17 @@
                 "box": {
                     "fontname": "Arial",
                     "fontsize": 12.0,
-                    "id": "obj-blfom",
-                    "maxclass": "newobj",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [
-                        "signal"
-                    ],
-                    "patching_rect": [
-                        1100.0,
-                        205.0,
-                        50.0,
-                        22.0
-                    ],
-                    "text": "*~ 400."
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
                     "id": "obj-blfoc",
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [
                         1180.0,
-                        205.0,
-                        380.0,
+                        175.0,
+                        470.0,
                         20.0
                     ],
-                    "text": "Shift -400..+400 Hz, one sweep every 33 s (signal into inlet 3)"
+                    "text": "Shift -1..+1, one sweep every 33 s (signal into inlet 3); Range 400 -> -400..+400 Hz"
                 }
             },
             {
@@ -2559,18 +2539,19 @@
                     "id": "obj-bt",
                     "maxclass": "newobj",
                     "numinlets": 1,
-                    "numoutlets": 2,
+                    "numoutlets": 3,
                     "outlettype": [
+                        "bang",
                         "bang",
                         "bang"
                     ],
                     "patching_rect": [
                         1300.0,
                         290.0,
-                        40.0,
+                        55.0,
                         22.0
                     ],
-                    "text": "t b b"
+                    "text": "t b b b"
                 }
             },
             {
@@ -2624,10 +2605,10 @@
                     "patching_rect": [
                         1390.0,
                         320.0,
-                        380.0,
+                        460.0,
                         20.0
                     ],
-                    "text": "180 -> Delay, 0.7 -> Feedback (after load, once gen~ is ready)"
+                    "text": "400 -> Range, 180 -> Delay, 0.7 -> Feedback (after load, once gen~ is ready)"
                 }
             },
             {
@@ -2648,7 +2629,7 @@
                         300.0,
                         22.0
                     ],
-                    "text": "br.freqshift.1.1"
+                    "text": "br.freqshift.2.0"
                 }
             },
             {
@@ -2666,6 +2647,24 @@
                         20.0
                     ],
                     "text": "core"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-bv2",
+                    "maxclass": "message",
+                    "text": "400",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        1255.0,
+                        320.0,
+                        36.0,
+                        22.0
+                    ]
                 }
             }
         ],
@@ -2750,30 +2749,6 @@
                     ],
                     "source": [
                         "obj-blb",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [
-                        "obj-blfom",
-                        0
-                    ],
-                    "source": [
-                        "obj-blfo",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [
-                        "obj-b",
-                        2
-                    ],
-                    "source": [
-                        "obj-blfom",
                         0
                     ]
                 }
@@ -3087,6 +3062,42 @@
                         0
                     ]
                 }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-blfo",
+                        0
+                    ],
+                    "destination": [
+                        "obj-b",
+                        2
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-bt",
+                        2
+                    ],
+                    "destination": [
+                        "obj-bv2",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-bv2",
+                        0
+                    ],
+                    "destination": [
+                        "obj-b",
+                        3
+                    ]
+                }
             }
         ],
         "parameters": {
@@ -3118,11 +3129,6 @@
             "obj-a::ctl-shift": [
                 "Shift",
                 "Shift",
-                0
-            ],
-            "obj-a::ctl-sideband": [
-                "Sideband",
-                "Sideband",
                 0
             ],
             "obj-gaina": [
@@ -3161,7 +3167,12 @@
                     ]
                 }
             },
-            "inherited_shortname": 1
+            "inherited_shortname": 1,
+            "obj-a::ctl-range": [
+                "Range",
+                "Range",
+                0
+            ]
         },
         "autosave": 0
     }

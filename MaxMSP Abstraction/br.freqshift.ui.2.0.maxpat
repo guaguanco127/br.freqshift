@@ -18,13 +18,13 @@
         "openrect": [
             85.0,
             104.0,
-            206.0,
+            256.0,
             78.0
         ],
         "openrectmode": 0,
         "openinpresentation": 1,
         "devicewidth": 206.0,
-        "description": "br.freqshift.ui.1.1 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3.",
+        "description": "br.freqshift.ui.2.0 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3.",
         "boxes": [
             {
                 "box": {
@@ -80,7 +80,7 @@
                         30.0
                     ],
                     "index": 3,
-                    "comment": "Shift (Float) 0.000001 - 2000 Hz. How far every partial moves, in Hz (not a pitch interval). Never negative: Sideband picks Up or Down. Default 0.1"
+                    "comment": "Shift (Float) -1 - 1. The bipolar dial: + shifts up, - shifts down, 0 = no shift. Times Range = Hz (Range 1: the dial reads in Hz). Default 0.1"
                 }
             },
             {
@@ -134,12 +134,12 @@
                             ],
                             "parameter_initial_enable": 1,
                             "parameter_longname": "Shift",
-                            "parameter_mmax": 2000.0,
-                            "parameter_mmin": 0.000001,
+                            "parameter_mmax": 1.0,
+                            "parameter_mmin": -1.0,
                             "parameter_modmode": 0,
                             "parameter_shortname": "Shift",
                             "parameter_type": 0,
-                            "parameter_unitstyle": 3
+                            "parameter_unitstyle": 1
                         }
                     }
                 }
@@ -168,9 +168,9 @@
                 "box": {
                     "id": "st-shift-t",
                     "maxclass": "newobj",
-                    "text": "t f f",
+                    "text": "t f f f",
                     "numinlets": 1,
-                    "numoutlets": 2,
+                    "numoutlets": 3,
                     "patching_rect": [
                         165.0,
                         150,
@@ -180,8 +180,9 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "outlettype": [
-                        "",
-                        ""
+                        "float",
+                        "float",
+                        "float"
                     ]
                 }
             },
@@ -243,60 +244,75 @@
                         30.0
                     ],
                     "index": 4,
-                    "comment": "Sideband (Int) 0 = Down, 1 = Up: which way the shift goes. Switching crossfades over 10 ms. Default 1"
+                    "comment": "Range (Float) 1 - 2000 Hz. How far Shift reaches: Shift x Range = the shift in Hz (Shift 1, Range 400 = 400 Hz up). Curved dial, glides 2 ms. Default 1"
                 }
             },
             {
                 "box": {
-                    "id": "ctl-sideband",
-                    "maxclass": "live.text",
+                    "id": "ctl-range",
+                    "maxclass": "live.dial",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [
                         "",
-                        ""
+                        "float"
                     ],
                     "parameter_enable": 1,
                     "patching_rect": [
                         240.0,
                         60.0,
                         44.0,
-                        18.0
+                        48.0
                     ],
                     "presentation": 1,
                     "presentation_rect": [
-                        158,
-                        4,
+                        54,
+                        26,
                         44.0,
-                        18.0
+                        48.0
                     ],
-                    "text": "Down",
-                    "texton": "Up",
-                    "varname": "Sideband",
+                    "activeneedlecolor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "textcolor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "varname": "Range",
                     "saved_attribute_attributes": {
+                        "activeneedlecolor": {
+                            "expression": ""
+                        },
+                        "textcolor": {
+                            "expression": ""
+                        },
                         "valueof": {
-                            "parameter_enum": [
-                                "off",
-                                "on"
-                            ],
+                            "parameter_exponent": 3.0,
                             "parameter_initial": [
-                                1
+                                1.0
                             ],
                             "parameter_initial_enable": 1,
-                            "parameter_longname": "Sideband",
-                            "parameter_mmax": 1,
+                            "parameter_longname": "Range",
+                            "parameter_mmax": 2000.0,
+                            "parameter_mmin": 1.0,
                             "parameter_modmode": 0,
-                            "parameter_shortname": "Sideband",
-                            "parameter_type": 2
+                            "parameter_shortname": "Range",
+                            "parameter_type": 0,
+                            "parameter_unitstyle": 3
                         }
                     }
                 }
             },
             {
                 "box": {
-                    "id": "store-sideband",
+                    "id": "store-range",
                     "maxclass": "newobj",
-                    "text": "i 1",
+                    "text": "f 1.",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "patching_rect": [
@@ -314,11 +330,11 @@
             },
             {
                 "box": {
-                    "id": "st-sideband-t",
+                    "id": "st-range-t",
                     "maxclass": "newobj",
-                    "text": "t i i",
+                    "text": "t f f f",
                     "numinlets": 1,
-                    "numoutlets": 2,
+                    "numoutlets": 3,
                     "patching_rect": [
                         240.0,
                         150,
@@ -328,16 +344,17 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "outlettype": [
-                        "",
-                        ""
+                        "float",
+                        "float",
+                        "float"
                     ]
                 }
             },
             {
                 "box": {
-                    "id": "st-sideband-c",
+                    "id": "st-range-c",
                     "maxclass": "newobj",
-                    "text": "change -1",
+                    "text": "change 0.",
                     "numinlets": 1,
                     "numoutlets": 3,
                     "patching_rect": [
@@ -357,9 +374,9 @@
             },
             {
                 "box": {
-                    "id": "st-sideband-p",
+                    "id": "st-range-p",
                     "maxclass": "newobj",
-                    "text": "prepend sideband",
+                    "text": "prepend range",
                     "numinlets": 1,
                     "numoutlets": 1,
                     "patching_rect": [
@@ -413,7 +430,7 @@
                     ],
                     "presentation": 1,
                     "presentation_rect": [
-                        54,
+                        104,
                         26,
                         44.0,
                         48.0
@@ -576,7 +593,7 @@
                     ],
                     "presentation": 1,
                     "presentation_rect": [
-                        104,
+                        154,
                         26,
                         44.0,
                         48.0
@@ -739,7 +756,7 @@
                     ],
                     "presentation": 1,
                     "presentation_rect": [
-                        154,
+                        204,
                         26,
                         44.0,
                         48.0
@@ -1164,7 +1181,7 @@
                 "box": {
                     "id": "obj-signature",
                     "maxclass": "comment",
-                    "text": "br.freqshift.ui.1.1 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3.",
+                    "text": "br.freqshift.ui.2.0 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3.",
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [
@@ -1182,7 +1199,7 @@
                 "box": {
                     "id": "obj-why",
                     "maxclass": "comment",
-                    "text": "[br.freqshift.1.1] is the real object: the gen~ lives inside it. This file only adds the panel, keeps each control's value in an [f]/[i] and re-sends them all at load (deferlow), and reports changes on the State outlet as <name> <value>.",
+                    "text": "[br.freqshift.2.0] is the real object: the gen~ lives inside it. This file only adds the panel, keeps each control's value in an [f]/[i] and re-sends them all at load (deferlow), and reports changes on the State outlet as <name> <value>.",
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [
@@ -1284,7 +1301,7 @@
                 "box": {
                     "id": "obj-core",
                     "maxclass": "newobj",
-                    "text": "br.freqshift.1.1",
+                    "text": "br.freqshift.2.0",
                     "numinlets": 9,
                     "numoutlets": 2,
                     "patching_rect": [
@@ -1346,7 +1363,7 @@
                         30.0
                     ],
                     "index": 3,
-                    "comment": "State (Message): shift, sideband, delay, feedback, mix, mode, on, sent the moment a control changes. Pick them out by name: [route shift sideband delay feedback mix mode on]"
+                    "comment": "State (Message): shift, range, delay, feedback, mix, mode, on, sent the moment a control changes. Pick them out by name: [route shift range delay feedback mix mode on]"
                 }
             },
             {
@@ -1381,8 +1398,8 @@
                 "box": {
                     "id": "obj-panel",
                     "maxclass": "panel",
-                    "annotation": "br.freqshift.ui.1.1 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3.",
-                    "hint": "br.freqshift.ui.1.1 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3.",
+                    "annotation": "br.freqshift.ui.2.0 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3.",
+                    "hint": "br.freqshift.ui.2.0 -- Created by Brian Riordan, guaguanco127@gmail.com -- https://github.com/guaguanco127/ -- Credits: allpass-pair Hilbert structure after Olli Niemitalo (coefficients refit here for 20 Hz - 20 kHz at 44.1 - 192 kHz); frequency shifting as taught in Cipriani & Giri, Electronic Music and Sound Design Vol. 3.",
                     "background": 1,
                     "bgcolor": [
                         0.0,
@@ -1409,10 +1426,118 @@
                     "presentation_rect": [
                         0.0,
                         0.0,
-                        206.0,
+                        256.0,
                         78.0
                     ],
                     "rounded": 7
+                }
+            },
+            {
+                "box": {
+                    "id": "hz-pak",
+                    "maxclass": "newobj",
+                    "text": "pak 0.1 1.",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        165.0,
+                        300.0,
+                        75.0,
+                        22.0
+                    ]
+                }
+            },
+            {
+                "box": {
+                    "id": "hz-mul",
+                    "maxclass": "newobj",
+                    "text": "expr $f1 * $f2",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "outlettype": [
+                        ""
+                    ],
+                    "patching_rect": [
+                        165.0,
+                        325.0,
+                        90.0,
+                        22.0
+                    ]
+                }
+            },
+            {
+                "box": {
+                    "id": "hz-show",
+                    "maxclass": "flonum",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [
+                        "",
+                        "bang"
+                    ],
+                    "parameter_enable": 0,
+                    "ignoreclick": 1,
+                    "numdecimalplaces": 3,
+                    "patching_rect": [
+                        260.0,
+                        325.0,
+                        70.0,
+                        22.0
+                    ],
+                    "presentation": 1,
+                    "presentation_rect": [
+                        160.0,
+                        4.0,
+                        66.0,
+                        18.0
+                    ],
+                    "fontsize": 10.0
+                }
+            },
+            {
+                "box": {
+                    "id": "hz-lbl",
+                    "maxclass": "comment",
+                    "text": "Hz",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [
+                        335.0,
+                        325.0,
+                        30.0,
+                        20.0
+                    ],
+                    "presentation": 1,
+                    "presentation_rect": [
+                        227.0,
+                        3.0,
+                        26.0,
+                        20.0
+                    ],
+                    "textcolor": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ]
+                }
+            },
+            {
+                "box": {
+                    "id": "hz-why",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "text": "the shift in Hz = Shift x Range (display only; the core does the same multiply)",
+                    "patching_rect": [
+                        260.0,
+                        300.0,
+                        430.0,
+                        20.0
+                    ]
                 }
             }
         ],
@@ -1532,7 +1657,7 @@
                         0
                     ],
                     "destination": [
-                        "ctl-sideband",
+                        "ctl-range",
                         0
                     ]
                 }
@@ -1540,11 +1665,11 @@
             {
                 "patchline": {
                     "source": [
-                        "ctl-sideband",
+                        "ctl-range",
                         0
                     ],
                     "destination": [
-                        "store-sideband",
+                        "store-range",
                         0
                     ]
                 }
@@ -1552,11 +1677,11 @@
             {
                 "patchline": {
                     "source": [
-                        "store-sideband",
+                        "store-range",
                         0
                     ],
                     "destination": [
-                        "st-sideband-t",
+                        "st-range-t",
                         0
                     ]
                 }
@@ -1564,7 +1689,7 @@
             {
                 "patchline": {
                     "source": [
-                        "st-sideband-t",
+                        "st-range-t",
                         0
                     ],
                     "destination": [
@@ -1576,11 +1701,11 @@
             {
                 "patchline": {
                     "source": [
-                        "st-sideband-t",
+                        "st-range-t",
                         1
                     ],
                     "destination": [
-                        "st-sideband-c",
+                        "st-range-c",
                         0
                     ]
                 }
@@ -1588,11 +1713,11 @@
             {
                 "patchline": {
                     "source": [
-                        "st-sideband-c",
+                        "st-range-c",
                         0
                     ],
                     "destination": [
-                        "st-sideband-p",
+                        "st-range-p",
                         0
                     ]
                 }
@@ -1600,7 +1725,7 @@
             {
                 "patchline": {
                     "source": [
-                        "st-sideband-p",
+                        "st-range-p",
                         0
                     ],
                     "destination": [
@@ -2072,7 +2197,7 @@
                         1
                     ],
                     "destination": [
-                        "store-sideband",
+                        "store-range",
                         0
                     ]
                 }
@@ -2157,6 +2282,54 @@
                     ],
                     "destination": [
                         "out-1",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "st-shift-t",
+                        2
+                    ],
+                    "destination": [
+                        "hz-pak",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "st-range-t",
+                        2
+                    ],
+                    "destination": [
+                        "hz-pak",
+                        1
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "hz-pak",
+                        0
+                    ],
+                    "destination": [
+                        "hz-mul",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "hz-mul",
+                        0
+                    ],
+                    "destination": [
+                        "hz-show",
                         0
                     ]
                 }
