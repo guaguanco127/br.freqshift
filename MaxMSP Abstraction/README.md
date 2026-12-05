@@ -63,11 +63,11 @@ By saving your logic in an abstraction, you can create modules that can be used 
 
 ## <a name="Install"></a>How To Install
 
-1. Make sure you have Max 9 installed in your computer. And, make sure you are using a Max patch that is inside of a folder.  
+1. Make sure you have Max 9 installed on your computer, and that your Max patch is saved inside a folder.  
 
 2. Copy br.freqshift.2.0.maxpat and br.freqshift.ui.2.0.maxpat into the same folder as the Max patch you are using (the .ui file uses the plain object).
 
-3. For the version with dials, create a bpatcher object. Then, go inside of its inspector, select "choose" next to "Patcher File" and select br.freqshift.ui.2.0.maxpat. Size the bpatcher to 256 x 78 to show all of the controls.
+3. For the version with dials, create a bpatcher object. Then, open its Inspector, select "choose" next to "Patcher File" and select br.freqshift.ui.2.0.maxpat. Size the bpatcher to 256 x 78 to show all of the controls.
 
 4. For the plain object, create an object with its name (br.freqshift.2.0, do not include brackets) and control it through its inlets (see below).
 
